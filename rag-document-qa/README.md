@@ -77,6 +77,20 @@ python cli.py ingest ./my_docs --embedder sentence-transformers --index my_index
 Useful flags: `--top-k N` (passages to retrieve), `--chunk-size N`,
 `--model <id>`, `--no-sources`.
 
+### Web UI (localhost)
+
+A small Flask app serves a browser interface for asking questions:
+
+```bash
+export ANTHROPIC_API_KEY=sk-...      # needed for the answer step
+python server.py                     # → http://127.0.0.1:5000
+```
+
+On startup it indexes a documents directory (the bundled `sample_docs/`, or set
+`RAG_DOCS`). Ingestion and retrieval run without an API key; a missing key is
+reported in the UI rather than crashing the server. Configure with the
+`RAG_DOCS`, `RAG_EMBEDDER`, `RAG_HOST`, and `RAG_PORT` environment variables.
+
 ### Programmatically
 
 ```python
@@ -115,6 +129,8 @@ rag-document-qa/
 │   ├── generator.py         # Claude call: grounded, cited answers
 │   └── pipeline.py          # end-to-end RAGPipeline
 ├── cli.py                   # ingest / ask / chat commands
+├── server.py                # Flask web UI (run on localhost)
+├── templates/index.html     # web UI page
 ├── example.py               # programmatic usage example
 ├── sample_docs/             # example documents to index
 ├── tests/                   # unit tests (no API key required)
