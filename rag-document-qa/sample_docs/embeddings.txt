@@ -1,0 +1,24 @@
+Text Embeddings and Similarity Search
+
+An embedding is a representation of text as a vector of real numbers in a
+high-dimensional space. Good embeddings place semantically similar pieces of
+text close together, so that the geometric distance between two vectors reflects
+how related their meanings are.
+
+Two broad families of embeddings are common in retrieval systems. Sparse
+embeddings, such as TF-IDF, weight each term by how often it appears in a
+document relative to how often it appears across the whole corpus. They are fast,
+interpretable, and require no training, but they only capture surface-level word
+overlap. Dense embeddings, produced by neural models, capture semantic meaning
+and can match paraphrases that share no words, at the cost of a model and more
+computation.
+
+Cosine similarity is the most widely used metric for comparing embeddings. It
+measures the cosine of the angle between two vectors, ignoring their magnitude
+and focusing on direction. When vectors are normalized to unit length, cosine
+similarity reduces to a simple dot product, which makes search efficient.
+
+A vector store is a data structure that holds embeddings and supports fast
+nearest-neighbor queries. For small collections an exact search over a matrix of
+vectors is sufficient, while large-scale systems use approximate nearest-neighbor
+indexes to trade a little accuracy for a large speedup.

@@ -1,0 +1,9 @@
+# Core dependencies for the RAG Document Q&A system
+anthropic>=0.40.0      # Official Anthropic SDK — calls Claude for answer generation
+numpy>=1.24            # Vector math for the in-memory similarity store
+scikit-learn>=1.3      # TF-IDF embedding backend (default, works fully offline)
+pypdf>=4.0             # PDF document loading
+
+# Optional: install for true semantic embeddings instead of TF-IDF.
+#   pip install sentence-transformers
+# Then run the CLI with `--embedder sentence-transformers`.
